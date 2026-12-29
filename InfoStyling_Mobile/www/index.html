@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>InfoStyling</title><link rel="stylesheet" href="styles.css"></head>
+<body><main>
+<header><h1>InfoStyling</h1><div class="sub">Hide text inside a picture, then read it back. Your original picture is never changed: every look is saved as a new copy.</div></header>
+<section class="box">
+  <div class="sectionTitle">1. Your text</div>
+  <textarea id="message" rows="5" placeholder="Type or paste the text to hide, or load a file..."></textarea>
+  <div class="btnrow"><button id="loadFile">Load text or EPUB file…</button><button id="clearText">Clear</button></div>
+  <input id="textInput" type="file" accept=".txt,.text,.md,.epub,text/plain,application/epub+zip" hidden>
+  <div id="payloadSize" class="small">No text yet.</div>
+  <label class="small">Sign as (your name). Leave blank for no seal.<input id="signName" type="text" placeholder="Your name" autocomplete="name"></label>
+  <div id="keyId" class="small"></div>
+</section>
+<section class="box">
+  <div class="sectionTitle">2. Your picture</div>
+  <button id="pickImage" class="primary wide">Choose a picture…</button>
+  <input id="imageInput" type="file" accept="image/*" hidden>
+  <div id="imageInfo" class="small">No picture chosen yet.</div>
+  <img id="thumb" class="thumb hidden" alt="">
+</section>
+<section class="box">
+  <div class="sectionTitle">3. Tap a look, choose Shareable or Full resolution, then tap Apply filter</div>
+  <div class="small">Previews show the middle of your picture. <b>Shareable</b> saves a JPEG that survives social media (short text). <b>Full resolution</b> saves a lossless PNG that holds a whole book, but must be shared as the original file.</div>
+  <div class="outGroup"><label><input type="radio" name="out" id="outShare" value="share" checked> Shareable (JPEG)</label><label><input type="radio" name="out" id="outFull" value="full"> Full resolution (PNG)</label></div>
+  <div id="space" class="space"></div>
+  <div id="looks" class="looks"></div>
+  <button id="refreshPreviews" class="wide">Refresh previews</button>
+  <button id="applyFilter" class="applyBtn cta">Apply filter</button>
+  <div id="lookStatus" class="lookStatus"></div>
+  <button id="shareResult" class="wide hidden">Save or share the new picture…</button>
+</section>
+<section class="box">
+  <div class="sectionTitle">4. Read hidden text</div>
+  <button id="decodeBlind" class="primary wide">Read hidden text from a picture…</button>
+  <input id="readInput" type="file" accept="image/*" hidden>
+  <textarea id="decoded" rows="5" readonly placeholder="Recovered text appears here."></textarea>
+  <button id="saveFile" class="wide">Save decoded text…</button>
+</section>
+<section class="status"><div id="status">Ready.</div></section>
+</main><script src="js/app.js"></script></body></html>

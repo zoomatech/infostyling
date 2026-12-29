@@ -1,0 +1,20 @@
+{
+  "name": "infostyling-mobile",
+  "version": "0.14.0",
+  "private": true,
+  "description": "InfoStyling for iPhone and Android: hide text in a picture with the Photoshop plugin's looks, readable by the InfoStyling Chrome plugin.",
+  "scripts": {
+    "bundle": "node tools/bundle.js",
+    "sync": "node tools/bundle.js && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/share": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}
