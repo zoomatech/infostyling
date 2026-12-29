@@ -21,11 +21,28 @@ Same limits as Photoshop: Tract ink is for black-and-white comic art (it fails i
 - `tools/bundle.js`: rebuilds `www/js/infostyling-core.js` after any change to `www/infostyling` or `www/vendor`.
 - Native apps: Capacitor 9 (`android/`, `ios/`). Plugins: @capacitor/filesystem, @capacitor/share.
 
+## Install on an Android phone
+
+1. On the phone, turn on Developer options: Settings › About phone › tap **Build number** 7 times.
+2. Settings › System › Developer options › turn on **Allow apps from unverified developers** and follow the prompts (Google adds a 24-hour wait the first time).
+3. Open `InfoStyling.apk` on the phone (download it on the phone, or send it to yourself) and tap **Install anyway**.
+
+## Install on an iPhone (needs a Mac with Xcode and a free Apple ID)
+
+1. Unzip the app folder on the Mac and double-click **Open iPhone app in Xcode.command**. It installs Node with Homebrew if needed, prepares the app and opens it in Xcode.
+2. In Xcode, click **App** (blue icon, top left) › **Signing & Capabilities** › **Team** › **Add an Account…**, sign in with your Apple ID, then pick **(Your Name) (Personal Team)**. If Xcode says the bundle identifier is taken, change `com.zoomatech.infostyling` to something of your own, such as `com.zoomatech.infostyling.steve`.
+3. Plug the iPhone into the Mac with a cable, unlock it and tap **Trust**.
+4. On the iPhone: Settings › Privacy & Security › **Developer Mode** › on › Restart › after restart tap **Turn On** and enter your passcode.
+5. In Xcode, pick your iPhone at the top of the window and press **Run** (▶).
+6. If the iPhone says "Untrusted Developer": Settings › General › VPN & Device Management › your Apple ID › **Trust**. Then open InfoStyling.
+
+With a free Apple ID the app stops opening after 7 days; press Run in Xcode again to renew it. A paid Apple Developer account (99 USD/year) lasts a year and allows TestFlight and the App Store.
+
 ## Build
 
-Android test app: GitHub Actions workflow "Phone apps" builds `InfoStyling.apk` on every push (Actions tab › latest run › Artifacts).
+GitHub Actions workflow "Phone apps" builds the Android `InfoStyling.apk` and an iPhone Simulator build on every push (Actions tab › latest run › Artifacts). The iPhone build was checked with Xcode 26.6.
 
-By hand (needs Node 24, Android Studio 2026.1.4+, Xcode 27+):
+By hand (needs Node 24 or later, Android Studio, Xcode):
 
 ```
 cd InfoStyling_Mobile
