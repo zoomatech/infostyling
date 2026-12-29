@@ -1,4 +1,4 @@
-# InfoStyling for iPhone and Android (0.14.0)
+# InfoStyling for iPhone, iPad, Mac and Android (0.14.0)
 
 Phone version of the InfoStyling Photoshop plugin v0.14.0. Pictures it makes are read by the InfoStyling Chrome plugin (0.13.0 and 0.14.0), the Photoshop plugin, GIMP and ImageMagick versions.
 
@@ -37,6 +37,11 @@ Same limits as Photoshop: Tract ink is for black-and-white comic art (it fails i
 6. If the iPhone says "Untrusted Developer": Settings › General › VPN & Device Management › your Apple ID › **Trust**. Then open InfoStyling.
 
 With a free Apple ID the app stops opening after 7 days; press Run in Xcode again to renew it. A paid Apple Developer account (99 USD/year) lasts a year and allows TestFlight and the App Store.
+
+## iPad and Mac
+
+- **iPad**: the iPhone app is one app for iPhone and iPad. Follow the iPhone steps with the iPad plugged in.
+- **Mac (Apple M1 or later)**: the same iPad app runs on the Mac. After iPhone step 2, pick **My Mac (Designed for iPad)** at the top of the Xcode window and press **Run** (▶). Intel Macs are not supported.
 
 ## Build
 

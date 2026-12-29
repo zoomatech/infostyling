@@ -85,3 +85,4 @@ button[disabled]{opacity:.55}
 .hidden{display:none !important}
 .thumb{display:block;max-width:100%;max-height:220px;margin:10px auto 0;border-radius:6px}
 #shareResult{margin-top:10px}
+.tile .name input{width:auto;margin:0 6px 0 0;vertical-align:middle}
