@@ -29,7 +29,7 @@ Same limits as Photoshop: Tract ink is for black-and-white comic art (it fails i
 
 ## Install on an iPhone (needs a Mac with Xcode and a free Apple ID)
 
-1. Unzip the app folder on the Mac and double-click **Open iPhone app in Xcode.command**. It installs Node with Homebrew if needed, prepares the app and opens it in Xcode.
+1. Unzip the app folder on the Mac and double-click **Open iPhone app in Xcode.command**. It installs Node with Homebrew if needed, prepares the app and opens it in Xcode. The first time, macOS warns that the file is not signed: open **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to its name, then enter your Mac password.
 2. In Xcode, click **App** (blue icon, top left) › **Signing & Capabilities** › **Team** › **Add an Account…**, sign in with your Apple ID, then pick **(Your Name) (Personal Team)**. If Xcode says the bundle identifier is taken, change `com.zoomatech.infostyling` to something of your own, such as `com.zoomatech.infostyling.steve`.
 3. Plug the iPhone into the Mac with a cable, unlock it and tap **Trust**.
 4. On the iPhone: Settings › Privacy & Security › **Developer Mode** › on › Restart › after restart tap **Turn On** and enter your passcode.
