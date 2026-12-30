@@ -33,7 +33,7 @@
     .head{display:flex;align-items:center;gap:6px;margin-bottom:2px}
     .title{flex:1;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#1f4fd1}
     .err .title{color:#b3261e}
-    .text{margin:2px 0;max-height:min(55vh,520px);overflow-y:auto;overscroll-behavior:contain;white-space:pre-wrap;word-break:break-word;padding-right:6px}
+    .text{margin:2px 0;overflow-y:auto;overscroll-behavior:contain;white-space:pre-wrap;word-break:break-word;padding-right:6px}
     .meta{color:#666;font:11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin-top:4px}
     .row{display:flex;gap:6px;margin-top:6px}
     button{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;border:2px solid #111;background:#ffe14d;color:#111;border-radius:999px;padding:1px 10px;cursor:pointer}
@@ -57,12 +57,15 @@
       s.top = `${r.top + window.scrollY + 8}px`;
       return;
     }
-    // Balloon floats over the upper part of the image, tail pointing down into it.
-    const w = Math.max(220, Math.min(r.width - 24, 420));
-    s.width = `${w}px`;
-    s.left = `${Math.max(4, r.left + window.scrollX + Math.min(16, Math.max(0, (r.width - w) / 2)))}px`;
-    s.top = `${Math.max(4, r.top + window.scrollY + 12)}px`;
-    { const t = rec.root.querySelector(".text"), long = t.textContent.length > 1500, cap = long ? Math.min(520, innerHeight * 0.55) : 220; t.style.maxHeight = `${Math.round(Math.max(long ? 160 : 72, Math.min(cap, long ? Math.max(r.height - 150, innerHeight * 0.45) : r.height - 150)))}px`; }
+    // Balloon sits inside the picture's boundary; the text scrolls when it is longer than fits in the picture.
+    s.width = `${Math.max(120, r.width - 16)}px`;
+    s.left = `${r.left + window.scrollX + 8}px`;
+    s.top = `${r.top + window.scrollY + 8}px`;
+    { const t = rec.root.querySelector(".text"), b = rec.root.querySelector(".balloon");
+      t.style.maxHeight = b.style.maxHeight = "none"; b.style.overflowY = "visible";
+      const room = Math.round(r.height - 16 - 24), rest = b.offsetHeight - (t.hidden ? 0 : t.offsetHeight); // 24 px: the balloon's tail; rest: title, buttons, padding
+      t.style.maxHeight = `${Math.max(40, room - rest)}px`;
+      if (b.offsetHeight > room) { b.style.maxHeight = `${Math.max(60, room)}px`; b.style.overflowY = "auto"; } } // a very small picture: the whole balloon scrolls
   }
 
   function balloonFor(img) {
