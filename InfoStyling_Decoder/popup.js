@@ -1,16 +1,9 @@
 "use strict";
 document.getElementById("decodeFile").onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("decode.html") }).then(() => window.close());
-const DEFAULTS = { autoScan: true, minSize: 200, deepAuto: false };
-chrome.storage.local.get(DEFAULTS, (s) => {
-  for (const k of ["autoScan", "deepAuto"]) {
-    const el = document.getElementById(k);
-    el.checked = !!s[k];
-    el.onchange = () => chrome.storage.local.set({ [k]: el.checked });
-  }
-  const min = document.getElementById("minSize");
-  min.value = s.minSize;
-  min.onchange = () => chrome.storage.local.set({ minSize: Math.max(32, Number(min.value) || DEFAULTS.minSize) });
-});
+// One switch: Active turns the automatic reading of pictures on pages on or off.
+const active = document.getElementById("autoScan");
+chrome.storage.local.get({ autoScan: true }, (s) => { active.checked = !!s.autoScan; });
+active.onchange = () => chrome.storage.local.set({ autoScan: active.checked });
 
 chrome.tabs.query({ active: true, currentWindow: true }, async ([tab]) => {
   if (!tab) return;
